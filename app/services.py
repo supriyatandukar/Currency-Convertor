@@ -1,15 +1,16 @@
 import requests
+from app.config import API_KEY
 
-API_URL = "https://open.er-api.com/v6/latest/{base}"
+API_URL = "https://v6.exchangerate-api.com/v6/{key}/latest/{base}"
 
 def convert_currency(amount, from_currency, to_currency):
-    response = requests.get(API_URL.format(base=from_currency.upper()))
+    response = requests.get(API_URL.format(key=API_KEY, base=from_currency.upper()))
     data = response.json()
 
     if data.get("result") != "success":
-        raise ValueError("Could not fetch exchange rates")
+        raise ValueError(f"API error: {data.get('error-type', 'unknown error')}")
 
-    rates = data["rates"]
+    rates = data["conversion_rates"]
 
     if to_currency.upper() not in rates:
         raise ValueError(f"Currency {to_currency.upper()} not supported")
