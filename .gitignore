@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 currency.db
 .env
+app/config.py
